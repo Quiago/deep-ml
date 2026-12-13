@@ -1,12 +1,11 @@
 def calculate_matrix_mean(matrix: list[list[float]], mode: str) -> list[float]:
+    cols = len(matrix[0])
+    rows = len(matrix)
     if mode == 'row':
-        mean = []
-        for row in matrix:
-            mean.append(sum(row)/len(matrix[0]))
-        return mean
+        return [sum(row)/cols for row in matrix]
     else:
-        mean = [0] * len(matrix[0])
-        for i in range(len(matrix[0])):
-            for j in range(len(matrix)):
-                mean[i] += matrix[j][i] / len(matrix)
+        mean = [0] * cols
+        for i in range(cols):
+            for j in range(rows):
+                mean[i] += matrix[j][i] / rows
         return mean
