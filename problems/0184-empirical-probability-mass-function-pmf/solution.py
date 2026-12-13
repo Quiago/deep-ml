@@ -4,13 +4,11 @@ def empirical_pmf(samples):
     pairs sorted by value ascending.
     """
     # TODO: Implement the function
-    elements = {i:0 for i in set(samples)}
-    var = []
+    elements = {i:0 for i in sorted(set(samples))}
+    size = len(samples)
     for i in samples:
-        if not i in var:
-            var.append(i)
-            elements[i] += 1
-        else:
-            elements[i] += 1 
+        elements[i] += 1 / size
 
-    return [(k, v/len(samples)) for k,v in elements.items()] if len(samples) else []
+    return list(elements.items()) if samples else []
+
+print(empirical_pmf([1, 2, 2, 3, 3, 3]))
